@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samrit Sikdar | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#hobbies">Hobbies</a>
+            <a href="#contact">Contact</a>
+            <button id="theme" type="button">Dark mode</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about" class="hero">
+            <div>
+                <h1>Samrit Sikdar</h1>
+                <p>I am currently pursuing a Bachelor of Computer Applications (Artificial Intelligence and Machine Learning) at Galgotias University.</p>
+                <p>I am an aspiring developer with a keen interest in Full-Stack Web Development.</p>
+                <div class="links">
+                    <a href="#projects">View My Projects</a>
+                    <a href="#contact">Contact Me</a>
+                </div>
+            </div>
+            <img src="images/photo.png" alt="Portrait of Samrit Sikdar">
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <div class="cards">
+                <article>
+                    <h3>Bachelor of Computer Applications (AI and ML)</h3>
+                    <p>Galgotias University<br>
+                    Batch: 2024–2027<br>
+                    Current Semester: Fifth<br>
+                    Admission Number: 24SCSE1430240</p>
+                </article>
+                <article>
+                    <h3>Senior Secondary (Class XII)</h3>
+                    <p>Kendriya Vidyalaya<br>Year of Passing: 2024<br>Percentage: 67%<br>Grade: A</p>
+                </article>
+                <article>
+                    <h3>Secondary (Class X)</h3>
+                    <p>Kendriya Vidyalaya<br>Year of Passing: 2022<br>Percentage: 63%<br>Grade: A</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <ul class="cards">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Java</li>
+                <li>Database Management Systems</li>
+                <li>C</li>
+                <li>C++</li>
+            </ul>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="cards">
+                <article>
+                    <h3>Personal Portfolio Website</h3>
+                    <p>A responsive single-page portfolio developed using HTML, CSS and JavaScript, with light and dark themes.</p>
+                </article>
+                <article>
+                    <h3>To-Do List Application (Planned)</h3>
+                    <p>A task management application that will store tasks in the browser.</p>
+                </article>
+                <article>
+                    <h3>Weather Dashboard (Planned)</h3>
+                    <p>A web page that will display a city's current weather and forecast.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="hobbies">
+            <h2>Hobbies and Interests</h2>
+            <ul class="cards">
+                <li>Online Gaming</li>
+                <li>Football</li>
+                <li>Watching Films</li>
+                <li>Travelling</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Information</h2>
+            <p>Address: PHI IV, Ebony Estate, Greater Noida, Uttar Pradesh 201312</p>
+            <div class="links">
+                <a href="mailto:sikdardebjani@gmail.com">Email</a>
+                <a href="https://github.com/samritsikdar">GitHub</a>
+                <a href="https://www.linkedin.com/in/samrit-sikdar-7215872a5">LinkedIn</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Samrit Sikdar. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const button = document.getElementById("theme");
+        const root = document.documentElement;
+
+        function setTheme(theme) {
+            root.dataset.theme = theme;
+            button.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+        }
+
+        let saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        setTheme(saved || (prefersDark ? "dark" : "light"));
+
+        button.addEventListener("click", () => {
+            const next = root.dataset.theme === "dark" ? "light" : "dark";
+            setTheme(next);
+            try { localStorage.setItem("theme", next); } catch (e) {}
+        });
+    </script>
+</body>
+</html>
